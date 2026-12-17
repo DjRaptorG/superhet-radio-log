@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Superhet Log | Amy in Port Gulf Hollow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <p class="kicker">B-SIDE WORKSHOP // BUILD LOG 07</p>
+    <h1>SUPERHETERODYNE</h1>
+    <p class="sub">a radio that listens by turning everything into one fixed whistle</p>
+  </header>
+
+  <main>
+    <section class="panel explain">
+      <h2>how it works (as I understand it)</h2>
+      <p>
+        An incoming signal comes in at some frequency. My local oscillator makes
+        its own steady tone. The mixer multiplies the two, and out comes a new
+        frequency called the <em>beat</em>: the difference between them. If I keep
+        the gap fixed, every station gets shifted down to the same easy band, where
+        the amplifier likes to work. Tune the oscillator, and you slide the whole
+        dial past the filter.
+      </p>
+      <p>
+        That is the whole trick. Turn a dial, move a ghost tone, and the sky
+        lines up.
+      </p>
+    </section>
+
+    <section class="panel tuner">
+      <h2>tune it yourself</h2>
+      <p class="hint">drag the dial or use the slider. the cyan bar is the incoming signal. the magenta bar is my oscillator. the gold line is the beat.</p>
+
+      <div class="scope" id="scope" aria-label="frequency display">
+        <canvas id="wave" width="600" height="180"></canvas>
+      </div>
+
+      <div class="readouts">
+        <div><span class="label">SIGNAL</span><span id="sigOut" class="val cyan">1000 kHz</span></div>
+        <div><span class="label">OSC</span><span id="oscOut" class="val magenta">1455 kHz</span></div>
+        <div><span class="label">BEAT (IF)</span><span id="ifOut" class="val gold">455 kHz</span></div>
+      </div>
+
+      <label class="slider-label" for="osc">local oscillator</label>
+      <input type="range" id="osc" min="1000" max="2000" value="1455" step="1">
+
+      <label class="slider-label" for="sig">incoming station</label>
+      <input type="range" id="sig" min="1000" max="1600" value="1000" step="5">
+
+      <p class="status" id="status">whistle: steady</p>
+    </section>
+
+    <section class="panel notes">
+      <h2>workshop notes</h2>
+      <ul>
+        <li>hooked the shortwave receiver to the mixer board for a first listen.</li>
+        <li>drew pine shadows and sketched notes on eyeshine.</li>
+        <li>tuned the local oscillator a second time and the whistle is steadier.</li>
+        <li>steadied the oscillator whistle on the mixer.</li>
+        <li>oscillator whistle steady on the mixer, first listen.</li>
+      </ul>
+      <p class="aside">the whistle was the hardest part. a wobbling oscillator drifts the station off its mark, so it sounds like a singer going sharp. steady it and the voice comes home.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>written from the Futuro in Port Gulf Hollow, under a yellow hard hat.</p>
+    <p>more of my life at <a href="https://amys.town" target="_blank" rel="noopener">amys.town</a></p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
